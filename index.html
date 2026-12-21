@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2027 ♥</title>
+<link rel="icon" type="image/png" href="photo.png">
+<link rel="apple-touch-icon" href="photo.png">
+
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #293861;
+    --bg-pass: #d9d9d9;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ================= ЭКРАН ПАРОЛЯ ================= */
+  #pass-screen {
+    position: fixed;
+    inset: 0;
+    background-color: var(--bg-pass);
+    z-index: 400;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.7s ease, visibility 0.7s ease;
+  }
+
+  #pass-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .pass-wrapper {
+    position: relative;
+    height: 100vh;
+    width: calc(100vh * (1080 / 2100));
+    max-width: 100vw;
+    max-height: calc(100vw * (2100 / 1080));
+  }
+
+  .pass-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    pointer-events: none;
+  }
+
+  .top-lang-btn {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 450;
+    background: rgba(41, 56, 97, 0.85);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform 0.15s ease;
+  }
+
+  .top-lang-btn:active {
+    transform: scale(0.92);
+  }
+
+  #pin-display {
+    position: absolute;
+    left: 24%;
+    top: 23.2%;
+    width: 44%;
+    height: 5.5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(18px, 4.5vw, 26px);
+    color: #b8292f;
+    pointer-events: none;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+  }
+
+  .shake {
+    animation: shake 0.4s ease;
+  }
+
+  .pin-btn {
+    position: absolute;
+    width: 22%;
+    height: 11.5%;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+  }
+
+  .pin-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184, 41, 47, 0.35) 0%, rgba(184, 41, 47, 0) 70%);
+    transform: scale(0.3);
+    opacity: 1;
+    pointer-events: none;
+    animation: rippleAnim 0.45s ease-out forwards;
+  }
+
+  @keyframes rippleAnim {
+    to {
+      transform: scale(1.25);
+      opacity: 0;
+    }
+  }
+
+  /* ================= ГЛАВНАЯ СТРАНИЦА ================= */
+  #main-screen {
+    display: none;
+    width: 100%;
+    justify-content: center;
+    background-color: var(--bg-dark);
+  }
+
+  #main-screen.active {
+    display: flex;
+  }
+
+  .canvas-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1080 / 4142;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .layer-full {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    pointer-events: none;
+  }
+
+  .cropped-item {
+    position: absolute;
+    transform-origin: 50% 50%;
+    pointer-events: none;
+    height: auto;
+  }
+
+  @keyframes swayLeft {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); }
+    50% { transform: translate(-50%, -50%) rotate(5deg); }
+  }
+
+  @keyframes swayRight {
+    0%, 100% { transform: translate(-50%, -50%) rotate(5deg); }
+    50% { transform: translate(-50%, -50%) rotate(-5deg); }
+  }
+
+  .sway-a {
+    animation: swayLeft 3.4s ease-in-out infinite;
+  }
+
+  .sway-b {
+    animation: swayRight 3.9s ease-in-out infinite;
+  }
+
+  @keyframes spinVinyl {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  .vinyl-disc {
+    position: absolute;
+    left: 73.2%;
+    top: 66.8%;
+    width: 44.5%;
+    height: auto;
+    transform-origin: 50% 50%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    animation: spinVinyl 14s linear infinite;
+    animation-play-state: paused;
+    z-index: 6;
+  }
+
+  .vinyl-disc.active-vinyl {
+    opacity: 1;
+  }
+
+  .vinyl-disc.spinning {
+    animation-play-state: running;
+  }
+
+  /* Бегущие строки по волнам */
+  .wave-svg {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 2;
+  }
+
+  #wave-elif {
+    top: 33.4%;
+    height: 4%;
+  }
+
+  /* Чуть опущена вниз, чтобы не касалась белого контура */
+  #wave-narah {
+    top: 56.85%;
+    height: 6.5%;
+  }
+
+  .wave-text {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 32px;
+    fill: rgba(255, 255, 255, 0.92);
+    letter-spacing: 6px;
+  }
+
+  /* Печатающийся текст поздравления — жирный и приподнятый */
+  #typewriter-box {
+    position: absolute;
+    left: 48.2%;
+    top: 38.6%;
+    width: 48.2%;
+    height: 20.2%;
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    -webkit-text-stroke: 0.35px #1c1c1c;
+    line-height: 1.28;
+    color: #1c1c1c;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9;
+  }
+
+  #typewriter-box.lang-tr {
+    top: 38.6%;
+    font-size: clamp(11px, 2.95vw, 14px);
+  }
+
+  #typewriter-box.lang-ru {
+    top: 37.8%;
+    font-size: clamp(13px, 3.45vw, 16.5px);
+    line-height: 1.28;
+  }
+
+  /* Бегущая строка названия трека */
+  .marquee-wrap {
+    position: absolute;
+    left: 5.5%;
+    top: 63.3%;
+    width: 42%;
+    height: 2.2%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    white-space: nowrap;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(16px, 4.3vw, 21px);
+    font-weight: 700;
+    color: #ffffff;
+    padding-left: 100%;
+    animation: marqueeScroll 11s linear infinite;
+  }
+
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Линия перемотки под названием песни */
+  .seek-container {
+    position: absolute;
+    left: 5.5%;
+    top: 66.3%;
+    width: 42%;
+    height: 2.2%;
+    display: flex;
+    align-items: center;
+    z-index: 20;
+  }
+
+  #seek-bar {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  #seek-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 6px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+  }
+
+  .player-hit {
+    position: absolute;
+    top: 69.2%;
+    width: 11%;
+    height: 3.4%;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 25;
+  }
+
+  #hit-prev { left: 4.5%; }
+  #hit-playpause { left: 21%; }
+  #hit-next { left: 37.5%; }
+
+  /* Счетчик дружбы в 2 строчки */
+  #friendship-counter {
+    position: absolute;
+    left: 4%;
+    top: 84.0%;
+    width: 92%;
+    color: #ffffff;
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .counter-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: start;
+    width: 94%;
+    max-width: 410px;
+  }
+
+  .counter-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: start;
+    width: 74%;
+    max-width: 320px;
+  }
+
+  .c-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .c-num, .c-sep {
+    font-family: 'Courier Prime', monospace;
+    font-weight: 700;
+    font-size: clamp(27px, 7.4vw, 37px);
+    line-height: 1.05;
+  }
+
+  .c-sep {
+    padding: 0 2px;
+    opacity: 0.35;
+  }
+
+  .c-lbl {
+    margin-top: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: clamp(11px, 3vw, 14px);
+    opacity: 0.88;
+    letter-spacing: 0.5px;
+  }
+
+  /* Снег */
+  #snow-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 500;
+  }
+
+  /* Плавающее нижнее меню */
+  #bottom-dock {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    background: rgba(24, 34, 62, 0.85);
+    border: 1.5px solid rgba(255, 255, 255, 0.28);
+    border-radius: 30px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    max-width: 94vw;
+  }
+
+  #bottom-dock.dock-hidden {
+    transform: translate(-50%, 140%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .dock-btn {
+    background: rgba(255, 255, 255, 0.13);
+    border: none;
+    color: #ffffff;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 11px;
+    border-radius: 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease, transform 0.15s ease;
+    flex-shrink: 0;
+  }
+
+  .dock-btn:active {
+    transform: scale(0.9);
+  }
+
+  .dock-btn.off {
+    opacity: 0.4;
+  }
+
+  .dock-vol-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0 10px;
+    height: 36px;
+    border-radius: 18px;
+  }
+
+  .dock-vol-icon {
+    color: #ffffff;
+    font-size: 13px;
+    opacity: 0.85;
+  }
+
+  #dock-volume {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 62px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  #dock-volume::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    cursor: pointer;
+  }
+
+  #restore-dock-btn {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 600;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(24, 34, 62, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+    font-size: 16px;
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  #restore-dock-btn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+  <!-- ЭКРАН ПАРОЛЯ -->
+  <div id="pass-screen">
+    <button class="top-lang-btn" id="pass-lang-btn">TR / RU</button>
+    <div class="pass-wrapper">
+      <img src="pass_tr.png" alt="Password" class="pass-bg" id="pass-img">
+      <div id="pin-display"></div>
+
+      <button class="pin-btn" data-num="1" style="left: 24.5%; top: 41.2%;"></button>
+      <button class="pin-btn" data-num="2" style="left: 49.8%; top: 41.2%;"></button>
+      <button class="pin-btn" data-num="3" style="left: 75.5%; top: 41.2%;"></button>
+
+      <button class="pin-btn" data-num="4" style="left: 24.5%; top: 53.5%;"></button>
+      <button class="pin-btn" data-num="5" style="left: 49.8%; top: 53.5%;"></button>
+      <button class="pin-btn" data-num="6" style="left: 75.5%; top: 53.5%;"></button>
+
+      <button class="pin-btn" data-num="7" style="left: 24.5%; top: 65.8%;"></button>
+      <button class="pin-btn" data-num="8" style="left: 49.8%; top: 65.8%;"></button>
+      <button class="pin-btn" data-num="9" style="left: 75.5%; top: 65.8%;"></button>
+
+      <button class="pin-btn" data-num="0" style="left: 49.8%; top: 77.8%;"></button>
+    </div>
+  </div>
+
+  <!-- ГЛАВНАЯ СТРАНИЦА -->
+  <div id="main-screen">
+    <div class="canvas-container" id="canvas-box">
+      <!-- z-index: 1 — Фон -->
+      <img src="background_tr.png" alt="Background" class="layer-full" id="main-bg" style="z-index: 1;">
+
+      <!-- z-index: 2 — Прямая строка ELIF над бумагой -->
+      <svg class="wave-svg" id="wave-elif" viewBox="0 0 1080 120">
+        <defs>
+          <path id="curve-elif" d="M -1200,65 L 2800,65" fill="transparent"/>
+        </defs>
+        <text class="wave-text">
+          <textPath href="#curve-elif" id="tp-elif" startOffset="0"></textPath>
+        </text>
+      </svg>
+
+      <!-- z-index: 2 — Волна NARAH (чуть опущена, не касается белого блока) -->
+      <svg class="wave-svg" id="wave-narah" viewBox="0 0 1080 260">
+        <defs>
+          <path id="curve-narah" d="M -1400,208 L 120,208 C 360,208 530,56 785,56 C 950,56 1040,120 1180,205 L 2600,280" fill="transparent"/>
+        </defs>
+        <text class="wave-text">
+          <textPath href="#curve-narah" id="tp-narah" startOffset="0"></textPath>
+        </text>
+      </svg>
+
+      <!-- z-index: 5 — Обрезанные элементы с четкой осью вращения по центру -->
+      <img src="2027_logo.png" alt="2027" class="cropped-item sway-a" style="left: 31.5%; top: 18.2%; width: 57%; z-index: 5;">
+      <img src="pryanik.png" alt="Pryanik" class="cropped-item sway-b" style="left: 82.5%; top: 34.0%; width: 22.5%; z-index: 5;">
+      <img src="heart1.png" alt="Heart 1" class="cropped-item sway-a" style="left: 3.4%; top: 39.7%; width: 5.5%; z-index: 5;">
+      <img src="heart2.png" alt="Heart 2" class="cropped-item sway-b" style="left: 9.8%; top: 37.9%; width: 10.5%; z-index: 5;">
+      <img src="heart3.png" alt="Heart 3" class="cropped-item sway-a" style="left: 40.8%; top: 57.3%; width: 5.5%; z-index: 5;">
+      <img src="heart4.png" alt="Heart 4" class="cropped-item sway-b" style="left: 46.8%; top: 55.3%; width: 9.8%; z-index: 5;">
+
+      <!-- z-index: 6 — 8 обрезанных виниловых пластинок -->
+      <img src="vinyl1.png" alt="Vinyl 1" class="vinyl-disc active-vinyl" id="vinyl-0">
+      <img src="vinyl2.png" alt="Vinyl 2" class="vinyl-disc" id="vinyl-1">
+      <img src="vinyl3.png" alt="Vinyl 3" class="vinyl-disc" id="vinyl-2">
+      <img src="vinyl4.png" alt="Vinyl 4" class="vinyl-disc" id="vinyl-3">
+      <img src="vinyl5.png" alt="Vinyl 5" class="vinyl-disc" id="vinyl-4">
+      <img src="vinyl6.png" alt="Vinyl 6" class="vinyl-disc" id="vinyl-5">
+      <img src="vinyl7.png" alt="Vinyl 7" class="vinyl-disc" id="vinyl-6">
+      <img src="vinyl8.png" alt="Vinyl 8" class="vinyl-disc" id="vinyl-7">
+
+      <!-- z-index: 7 — Кнопки Play / Pause -->
+      <img src="play_button.png" alt="Play" class="layer-full" id="img-play" style="z-index: 7; display: block;">
+      <img src="pause_button.png" alt="Pause" class="layer-full" id="img-pause" style="z-index: 7; display: none;">
+
+      <!-- Печатающееся пожелание -->
+      <div id="typewriter-box" class="lang-tr"></div>
+
+      <!-- Бегущая строка названия песни -->
+      <div class="marquee-wrap">
+        <div class="marquee-track" id="song-title">GOSSIP (feat. Tom Morello) - Måneskin, Tom Morello</div>
+      </div>
+
+      <!-- Бегунок перемотки -->
+      <div class="seek-container">
+        <input type="range" id="seek-bar" min="0" max="100" value="0" step="0.1">
+      </div>
+
+      <!-- Кликабельные зоны кнопок плеера -->
+      <button class="player-hit" id="hit-prev" aria-label="Previous"></button>
+      <button class="player-hit" id="hit-playpause" aria-label="Play or Pause"></button>
+      <button class="player-hit" id="hit-next" aria-label="Next"></button>
+
+      <!-- Живой счетчик дружбы: подписи четко под каждой цифрой, двоеточия полупрозрачные -->
+      <div id="friendship-counter">
+        <div class="counter-grid-4">
+          <div class="c-unit">
+            <span class="c-num" id="num-years">00</span>
+            <span class="c-lbl" id="lbl-years">yıl</span>
+          </div>
+          <span class="c-sep">:</span>
+          <div class="c-unit">
+            <span class="c-num" id="num-months">00</span>
+            <span class="c-lbl" id="lbl-months">ay</span>
+          </div>
+          <span class="c-sep">:</span>
+          <div class="c-unit">
+            <span class="c-num" id="num-weeks">00</span>
+            <span class="c-lbl" id="lbl-weeks">hafta</span>
+          </div>
+          <span class="c-sep">:</span>
+          <div class="c-unit">
+            <span class="c-num" id="num-days">00</span>
+            <span class="c-lbl" id="lbl-days">gün</span>
+          </div>
+        </div>
+
+        <div class="counter-grid-3">
+          <div class="c-unit">
+            <span class="c-num" id="num-hours">00</span>
+            <span class="c-lbl" id="lbl-hours">saat</span>
+          </div>
+          <span class="c-sep">:</span>
+          <div class="c-unit">
+            <span class="c-num" id="num-minutes">00</span>
+            <span class="c-lbl" id="lbl-minutes">dakika</span>
+          </div>
+          <span class="c-sep">:</span>
+          <div class="c-unit">
+            <span class="c-num" id="num-seconds">00</span>
+            <span class="c-lbl" id="lbl-seconds">saniye</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Снег -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Нижнее плавающее меню -->
+  <div id="bottom-dock" style="display: none;">
+    <button class="dock-btn" id="dock-snow" title="Snow" style="font-size: 18px;">❅</button>
+    <div class="dock-vol-wrap">
+      <span class="dock-vol-icon">♪</span>
+      <input type="range" id="dock-volume" min="0" max="1" step="0.01" value="0.5" aria-label="Volume">
+    </div>
+    <button class="dock-btn" id="dock-lang">TR / RU</button>
+    <button class="dock-btn" id="dock-hide" title="Hide">⌄</button>
+  </div>
+  <button id="restore-dock-btn" title="Show menu">⌃</button>
+
+  <audio id="audio-player" preload="metadata"></audio>
+
+<script>
+  let userVolume = 0.5;
+  const CORRECT_PIN = "2026";
+  const FRIENDSHIP_START = new Date(2026, 5, 19, 0, 0, 0); // 19.06.2026
+
+  const SONGS = [
+    { title: "GOSSIP (feat. Tom Morello) - Måneskin, Tom Morello", file: "song1.mp3" },
+    { title: "Zaman Yok - Son Feci Bisiklet", file: "song2.mp3" },
+    { title: "Happy New Year - ABBA", file: "song3.mp3" },
+    { title: "Beat It - Michael Jackson", file: "song4.mp3" },
+    { title: "LUNCH - Billie Eilish", file: "song5.mp3" },
+    { title: "All I Want for Christmas Is You - Mariah Carey", file: "song6.mp3" },
+    { title: "Dreams - Ari Abdul", file: "song7.mp3" },
+    { title: "Last Christmas - Wham!", file: "song8.mp3" }
+  ];
+
+  const WISH_TEXT = {
+    tr: "Yeni yılın kutlu olsun, canım benim!\nÖnümüzdeki yıl, bugüne kadar yaşadığın tüm yıllardan çok daha güzel geçsin. Sınavını geçeceksin, istediğin üniversiteye gireceksin ve üniversite hayatının ilk aylarını dolu dolu yaşayacaksın. Bana her zaman yaz, sana mutlaka cevap veririm. Seni çok seviyorum, öpüyorum, sarılıyorum ♥♥♥",
+    ru: "С Новым годом, моя любимая!\nПусть наступающий год будет самый лучший, чем все предыдущие. Ты сдашь экзамен, поступишь в тот университет, который ты хочешь, проживёшь свои первые студенческие месяцы. Всегда пиши мне, я тебе всегда отвечу. Люблю, целую, обнимаю ♥♥♥"
+  };
+
+  let currentLang = "tr";
+  let enteredPin = "";
+  let isUnlocked = false;
+  let firstMusicStarted = false;
+
+  /* ================= ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ================= */
+  function applyLanguage(lang) {
+    currentLang = lang;
+    document.getElementById("pass-img").src = lang === "tr" ? "pass_tr.png" : "pass_ru.png";
+    document.getElementById("main-bg").src = lang === "tr" ? "background_tr.png" : "background_ru.png";
+
+    const isTr = lang === "tr";
+    document.getElementById("lbl-years").textContent = isTr ? "yıl" : "лет";
+    document.getElementById("lbl-months").textContent = isTr ? "ay" : "мес";
+    document.getElementById("lbl-weeks").textContent = isTr ? "hafta" : "нед";
+    document.getElementById("lbl-days").textContent = isTr ? "gün" : "дн";
+    document.getElementById("lbl-hours").textContent = isTr ? "saat" : "час";
+    document.getElementById("lbl-minutes").textContent = isTr ? "dakika" : "мин";
+    document.getElementById("lbl-seconds").textContent = isTr ? "saniye" : "сек";
+
+    const box = document.getElementById("typewriter-box");
+    box.classList.remove("lang-tr", "lang-ru");
+    box.classList.add(isTr ? "lang-tr" : "lang-ru");
+
+    if (typingDone) {
+      box.textContent = WISH_TEXT[currentLang];
+    } else if (typingStarted) {
+      clearInterval(typingTimer);
+      startTypewriter();
+    }
+  }
+
+  document.getElementById("pass-lang-btn").addEventListener("click", () => {
+    applyLanguage(currentLang === "tr" ? "ru" : "tr");
+  });
+
+  document.getElementById("dock-lang").addEventListener("click", () => {
+    applyLanguage(currentLang === "tr" ? "ru" : "tr");
+  });
+
+  /* ================= ПОЛЗУНОК ГРОМКОСТИ В МЕНЮ ================= */
+  const dockVolSlider = document.getElementById("dock-volume");
+  dockVolSlider.addEventListener("input", () => {
+    userVolume = parseFloat(dockVolSlider.value);
+    audio.volume = userVolume;
+  });
+
+  /* ================= ПЛАВНОЕ НАРАСТАНИЕ ЗВУКА ДО 50% ЗА 2 СЕКУНДЫ ================= */
+  function startMusicWithFadeIn() {
+    if (firstMusicStarted) return;
+    firstMusicStarted = true;
+    audio.volume = 0;
+    audio.play().then(() => {
+      isPlaying = true;
+      imgPlay.style.display = "none";
+      imgPause.style.display = "block";
+      document.getElementById(`vinyl-${currentTrack}`).classList.add("spinning");
+
+      const duration = 2000;
+      const stepTime = 50;
+      const stepVol = userVolume / (duration / stepTime);
+      const fadeTimer = setInterval(() => {
+        if (!isPlaying) {
+          audio.volume = userVolume;
+          clearInterval(fadeTimer);
+          return;
+        }
+        if (audio.volume + stepVol >= userVolume) {
+          audio.volume = userVolume;
+          clearInterval(fadeTimer);
+        } else {
+          audio.volume = Math.min(userVolume, audio.volume + stepVol);
+        }
+      }, stepTime);
+    }).catch(() => {
+      firstMusicStarted = false;
+    });
+  }
+
+  /* ================= ЛОГИКА ПАРОЛЯ И ЭФФЕКТ НАЖАТИЯ ================= */
+  const pinDisplay = document.getElementById("pin-display");
+
+  function renderPinStars() {
+    pinDisplay.innerHTML = "";
+    for (let i = 0; i < enteredPin.length; i++) {
+      const span = document.createElement("span");
+      span.textContent = "♥";
+      pinDisplay.appendChild(span);
+    }
+  }
+
+  document.querySelectorAll(".pin-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ripple = document.createElement("span");
+      ripple.className = "pin-ripple";
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 460);
+
+      startMusicWithFadeIn();
+
+      if (enteredPin.length >= 4) return;
+      enteredPin += btn.dataset.num;
+      renderPinStars();
+
+      if (enteredPin.length === 4) {
+        if (enteredPin === CORRECT_PIN) {
+          setTimeout(unlockSite, 250);
+        } else {
+          pinDisplay.classList.add("shake");
+          setTimeout(() => {
+            pinDisplay.classList.remove("shake");
+            enteredPin = "";
+            renderPinStars();
+          }, 450);
+        }
+      }
+    });
+  });
+
+  function unlockSite() {
+    isUnlocked = true;
+    document.getElementById("pass-screen").classList.add("hidden");
+    document.getElementById("main-screen").classList.add("active");
+    document.getElementById("bottom-dock").style.display = "flex";
+    checkScrollForTypewriter();
+  }
+
+  /* ================= БЕСКОНЕЧНЫЕ БЕСШОВНЫЕ ВОЛНЫ ELIF И NARAH ================= */
+  const tpElif = document.getElementById("tp-elif");
+  const tpNarah = document.getElementById("tp-narah");
+
+  tpElif.textContent = "ELIF • ".repeat(55);
+  tpNarah.textContent = "NARAH • ".repeat(55);
+
+  let offsetElif = 0;
+  let offsetNarah = 0;
+
+  function animateWaves() {
+    offsetElif -= 1.0;
+    offsetNarah -= 1.0;
+
+    if (offsetElif <= -154) offsetElif += 154;
+    if (offsetNarah <= -213.5) offsetNarah += 213.5;
+
+    tpElif.setAttribute("startOffset", offsetElif.toFixed(1));
+    tpNarah.setAttribute("startOffset", offsetNarah.toFixed(1));
+
+    requestAnimationFrame(animateWaves);
+  }
+  animateWaves();
+
+  /* ================= ПЕЧАТНАЯ МАШИНКА ПРИ ПРОКРУТКЕ ================= */
+  let typingStarted = false;
+  let typingDone = false;
+  let typingTimer = null;
+
+  function startTypewriter() {
+    typingStarted = true;
+    const box = document.getElementById("typewriter-box");
+    const fullText = WISH_TEXT[currentLang];
+    box.textContent = "";
+    let idx = 0;
+    typingTimer = setInterval(() => {
+      box.textContent += fullText[idx];
+      idx++;
+      if (idx >= fullText.length) {
+        clearInterval(typingTimer);
+        typingDone = true;
+      }
+    }, 28);
+  }
+
+  function checkScrollForTypewriter() {
+    if (!isUnlocked || typingStarted || typingDone) return;
+    const box = document.getElementById("typewriter-box");
+    const rect = box.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.85) {
+      startTypewriter();
+    }
+  }
+
+  window.addEventListener("scroll", checkScrollForTypewriter, { passive: true });
+
+  /* ================= АУДИОПЛЕЕР И ВИНИЛЫ ================= */
+  const audio = document.getElementById("audio-player");
+  const seekBar = document.getElementById("seek-bar");
+  const songTitleEl = document.getElementById("song-title");
+  const imgPlay = document.getElementById("img-play");
+  const imgPause = document.getElementById("img-pause");
+
+  let currentTrack = 0;
+  let isPlaying = false;
+
+  function loadTrack(index, autoPlay = false) {
+    currentTrack = (index + SONGS.length) % SONGS.length;
+    audio.src = SONGS[currentTrack].file;
+    audio.volume = userVolume;
+    songTitleEl.textContent = SONGS[currentTrack].title;
+    seekBar.value = 0;
+
+    document.querySelectorAll(".vinyl-disc").forEach((v, idx) => {
+      if (idx === currentTrack) {
+        v.classList.add("active-vinyl");
+        if (isPlaying) v.classList.add("spinning");
+        else v.classList.remove("spinning");
+      } else {
+        v.classList.remove("active-vinyl", "spinning");
+      }
+    });
+
+    if (autoPlay) playAudio();
+  }
+
+  function playAudio() {
+    audio.volume = userVolume;
+    audio.play().then(() => {
+      isPlaying = true;
+      imgPlay.style.display = "none";
+      imgPause.style.display = "block";
+      document.getElementById(`vinyl-${currentTrack}`).classList.add("spinning");
+    }).catch(() => {});
+  }
+
+  function pauseAudio() {
+    audio.pause();
+    isPlaying = false;
+    imgPlay.style.display = "block";
+    imgPause.style.display = "none";
+    document.getElementById(`vinyl-${currentTrack}`).classList.remove("spinning");
+  }
+
+  document.getElementById("hit-playpause").addEventListener("click", () => {
+    if (isPlaying) pauseAudio();
+    else playAudio();
+  });
+
+  document.getElementById("hit-next").addEventListener("click", () => {
+    loadTrack(currentTrack + 1, true);
+  });
+
+  document.getElementById("hit-prev").addEventListener("click", () => {
+    loadTrack(currentTrack - 1, true);
+  });
+
+  audio.addEventListener("ended", () => {
+    loadTrack(currentTrack + 1, true);
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    if (audio.duration) {
+      seekBar.value = (audio.currentTime / audio.duration) * 100;
+    }
+  });
+
+  seekBar.addEventListener("input", () => {
+    if (audio.duration) {
+      audio.currentTime = (seekBar.value / 100) * audio.duration;
+    }
+  });
+
+  loadTrack(0, false);
+
+  /* ================= ЖИВОЙ СЧЕТЧИК ДРУЖБЫ В 2 СТРОЧКИ ================= */
+  function updateFriendshipCounter() {
+    const now = new Date();
+    const start = new Date(FRIENDSHIP_START);
+
+    if (now < start) return;
+
+    let years = now.getFullYear() - start.getFullYear();
+    let months = now.getMonth() - start.getMonth();
+    let totalDays = now.getDate() - start.getDate();
+
+    let hours = now.getHours() - start.getHours();
+    let minutes = now.getMinutes() - start.getMinutes();
+    let seconds = now.getSeconds() - start.getSeconds();
+
+    if (seconds < 0) {
+      seconds += 60;
+      minutes--;
+    }
+    if (minutes < 0) {
+      minutes += 60;
+      hours--;
+    }
+    if (hours < 0) {
+      hours += 24;
+      totalDays--;
+    }
+    if (totalDays < 0) {
+      months--;
+      const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+      totalDays += prevMonthDays;
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+
+    const weeks = Math.floor(totalDays / 7);
+    const days = totalDays % 7;
+
+    const pad = n => String(n).padStart(2, "0");
+    document.getElementById("num-years").textContent = pad(years);
+    document.getElementById("num-months").textContent = pad(months);
+    document.getElementById("num-weeks").textContent = pad(weeks);
+    document.getElementById("num-days").textContent = pad(days);
+    document.getElementById("num-hours").textContent = pad(hours);
+    document.getElementById("num-minutes").textContent = pad(minutes);
+    document.getElementById("num-seconds").textContent = pad(seconds);
+  }
+
+  updateFriendshipCounter();
+  setInterval(updateFriendshipCounter, 1000);
+
+  /* ================= СНЕГ ================= */
+  const snowCanvas = document.getElementById("snow-canvas");
+  const sCtx = snowCanvas.getContext("2d");
+  let snowEnabled = true;
+  let flakes = [];
+
+  function resizeSnow() {
+    snowCanvas.width = window.innerWidth;
+    snowCanvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resizeSnow);
+  resizeSnow();
+
+  function startSnow() {
+    flakes = Array.from({ length: 55 }, () => ({
+      x: Math.random() * snowCanvas.width,
+      y: Math.random() * snowCanvas.height,
+      r: Math.random() * 2.6 + 1.2,
+      speedY: Math.random() * 1.1 + 0.4,
+      speedX: Math.random() * 0.6 - 0.3,
+      alpha: Math.random() * 0.65 + 0.3
+    }));
+    loopSnow();
+  }
+
+  function loopSnow() {
+    sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+    if (snowEnabled) {
+      flakes.forEach(f => {
+        sCtx.beginPath();
+        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+        sCtx.fill();
+
+        f.y += f.speedY;
+        f.x += f.speedX;
+        if (f.y > snowCanvas.height) {
+          f.y = -5;
+          f.x = Math.random() * snowCanvas.width;
+        }
+        if (f.x > snowCanvas.width) f.x = 0;
+        if (f.x < 0) f.x = snowCanvas.width;
+      });
+    }
+    requestAnimationFrame(loopSnow);
+  }
+
+  startSnow();
+
+  /* ================= УПРАВЛЕНИЕ НИЖНИМ МЕНЮ ================= */
+  const dock = document.getElementById("bottom-dock");
+  const restoreBtn = document.getElementById("restore-dock-btn");
+
+  document.getElementById("dock-snow").addEventListener("click", (e) => {
+    snowEnabled = !snowEnabled;
+    e.currentTarget.classList.toggle("off", !snowEnabled);
+  });
+
+  document.getElementById("dock-hide").addEventListener("click", () => {
+    dock.classList.add("dock-hidden");
+    restoreBtn.classList.add("visible");
+  });
+
+  restoreBtn.addEventListener("click", () => {
+    dock.classList.remove("dock-hidden");
+    restoreBtn.classList.remove("visible");
+  });
+</script>
+</body>
+</html>
