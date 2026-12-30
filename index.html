@@ -88,7 +88,6 @@
     transform: scale(0.92);
   }
 
-  /* Сердечки в плашке сдвинуты чуть ниже (24.4%) */
   #pin-display {
     position: absolute;
     left: 24%;
@@ -229,7 +228,7 @@
     animation-play-state: running;
   }
 
-  /* Бегущая строка ELIF — плавный CSS-сдвиг без нагрузки на телефон */
+  /* Бегущая строка ELIF — идеальный бесшовный цикл -50% */
   .elif-marquee-box {
     position: absolute;
     left: 0;
@@ -241,7 +240,8 @@
   }
 
   .elif-marquee-inner {
-    display: inline-block;
+    display: inline-flex;
+    width: max-content;
     white-space: nowrap;
     font-family: 'Montserrat', sans-serif;
     font-weight: 800;
@@ -249,15 +249,15 @@
     color: rgba(255, 255, 255, 0.92);
     letter-spacing: 3px;
     will-change: transform;
-    animation: elifSlide 14s linear infinite;
+    animation: seamlessLoop 18s linear infinite;
   }
 
-  @keyframes elifSlide {
+  @keyframes seamlessLoop {
     0% { transform: translate3d(0, 0, 0); }
     100% { transform: translate3d(-50%, 0, 0); }
   }
 
-  /* Волна NARAH (оптимизирована для мобильных браузеров) */
+  /* Волна NARAH (высокий горб чуть приподнят до 44) */
   .wave-svg {
     position: absolute;
     left: 0;
@@ -311,13 +311,13 @@
     line-height: 1.28;
   }
 
-  /* Бегущая строка названия трека */
+  /* Название песни сдвинуто левее (left: 3.5%) + умная бесшовная прокрутка */
   .marquee-wrap {
     position: absolute;
-    left: 5.5%;
+    left: 3.5%;
     top: 63.3%;
-    width: 42%;
-    height: 2.2%;
+    width: 44%;
+    height: 2.3%;
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -326,28 +326,34 @@
   }
 
   .marquee-track {
-    display: inline-block;
+    display: inline-flex;
+    width: max-content;
     white-space: nowrap;
     font-family: 'Caveat', cursive;
     font-size: clamp(16px, 4.3vw, 21px);
     font-weight: 700;
     color: #ffffff;
-    padding-left: 100%;
     will-change: transform;
-    animation: marqueeScroll 11s linear infinite;
   }
 
-  @keyframes marqueeScroll {
-    0% { transform: translate3d(0, 0, 0); }
-    100% { transform: translate3d(-100%, 0, 0); }
+  .marquee-track.is-scrolling {
+    animation: seamlessLoop 10s linear infinite;
   }
 
-  /* Линия перемотки под названием песни */
+  .marquee-track span {
+    padding-right: 28px;
+  }
+
+  .marquee-track:not(.is-scrolling) span {
+    padding-right: 0;
+  }
+
+  /* Линия перемотки под названием песни сдвинута левее (left: 3.5%) */
   .seek-container {
     position: absolute;
-    left: 5.5%;
+    left: 3.5%;
     top: 66.3%;
-    width: 42%;
+    width: 44%;
     height: 2.2%;
     display: flex;
     align-items: center;
@@ -461,7 +467,7 @@
     z-index: 500;
   }
 
-  /* Плавающее нижнее меню — компактное, стрелка четко внутри капсулы */
+  /* Плавающее нижнее меню */
   #bottom-dock {
     position: fixed;
     bottom: 18px;
@@ -616,15 +622,15 @@
       <!-- z-index: 1 — Фон -->
       <img src="background_tr.png" alt="Background" class="layer-full" id="main-bg" style="z-index: 1;">
 
-      <!-- z-index: 2 — Плавная прямая бегущая строка ELIF без лагов -->
+      <!-- z-index: 2 — Плавная прямая бегущая строка ELIF из двух одинаковых половин -->
       <div class="elif-marquee-box">
         <div class="elif-marquee-inner" id="elif-track"></div>
       </div>
 
-      <!-- z-index: 2 — Волна NARAH -->
+      <!-- z-index: 2 — Волна NARAH (вершина поднята чуть выше до 44) -->
       <svg class="wave-svg" id="wave-narah" viewBox="0 0 1080 260">
         <defs>
-          <path id="curve-narah" d="M -1400,208 L 120,208 C 360,208 530,56 785,56 C 950,56 1040,120 1180,205 L 2600,280" fill="transparent"/>
+          <path id="curve-narah" d="M -1400,208 L 120,208 C 360,208 530,44 785,44 C 950,44 1040,120 1180,205 L 2600,280" fill="transparent"/>
         </defs>
         <text class="wave-text">
           <textPath href="#curve-narah" id="tp-narah" startOffset="0"></textPath>
@@ -633,7 +639,6 @@
 
       <!-- z-index: 5 — Обрезанные элементы -->
       <img src="2027_logo.png" alt="2027" class="cropped-item sway-a" style="left: 31.5%; top: 18.2%; width: 57%; z-index: 5;">
-      <!-- Пряник сдвинут немного вниз и вправо (84.2% и 35.3%) -->
       <img src="pryanik.png" alt="Pryanik" class="cropped-item sway-b" style="left: 84.2%; top: 35.3%; width: 22.5%; z-index: 5;">
       <img src="heart1.png" alt="Heart 1" class="cropped-item sway-a" style="left: 3.4%; top: 39.7%; width: 5.5%; z-index: 5;">
       <img src="heart2.png" alt="Heart 2" class="cropped-item sway-b" style="left: 9.8%; top: 37.9%; width: 10.5%; z-index: 5;">
@@ -657,9 +662,9 @@
       <!-- Печатающееся пожелание -->
       <div id="typewriter-box" class="lang-tr"></div>
 
-      <!-- Бегущая строка названия песни -->
-      <div class="marquee-wrap">
-        <div class="marquee-track" id="song-title">GOSSIP (feat. Tom Morello) - Måneskin, Tom Morello</div>
+      <!-- Умная бегущая строка названия песни -->
+      <div class="marquee-wrap" id="song-wrap">
+        <div class="marquee-track" id="song-title"></div>
       </div>
 
       <!-- Бегунок перемотки -->
@@ -878,14 +883,30 @@
     document.getElementById("pass-screen").classList.add("hidden");
     document.getElementById("main-screen").classList.add("active");
     document.getElementById("bottom-dock").style.display = "flex";
+    setSongTitle(SONGS[currentTrack].title);
+    measureNarahStep();
     checkScrollForTypewriter();
   }
 
-  /* ================= ПЛАВНЫЕ БЕГУЩИЕ СТРОКИ ELIF И NARAH БЕЗ ЛАГОВ ================= */
-  document.getElementById("elif-track").textContent = "ELIF • ".repeat(40);
+  /* ================= ИДЕАЛЬНО ПЛАВНЫЕ БЕГУЩИЕ СТРОКИ ELIF И NARAH ================= */
+  const elifHalf = "ELIF • ".repeat(20);
+  document.getElementById("elif-track").innerHTML = `<span>${elifHalf}</span><span>${elifHalf}</span>`;
 
   const tpNarah = document.getElementById("tp-narah");
-  tpNarah.textContent = "NARAH • ".repeat(55);
+  const narahUnit = "NARAH • ";
+  tpNarah.textContent = narahUnit.repeat(55);
+
+  // Точный замер реальной ширины звена "NARAH • " на конкретном устройстве, чтобы не было рывков
+  let narahStep = 213.5;
+  function measureNarahStep() {
+    const fullLen = tpNarah.getComputedTextLength();
+    if (fullLen > 100) {
+      narahStep = fullLen / 55;
+    }
+  }
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measureNarahStep);
+  }
 
   let offsetNarah = 0;
   let lastFrameTime = 0;
@@ -893,12 +914,14 @@
   function animateNarah(now) {
     if (!lastFrameTime) lastFrameTime = now;
     const delta = now - lastFrameTime;
-    if (delta >= 24) { // ~40 FPS для идеальной плавности без перегрева на телефоне
+    if (delta > 0 && delta < 100) {
       offsetNarah -= 0.055 * delta;
-      if (offsetNarah <= -213.5) offsetNarah += 213.5;
-      tpNarah.setAttribute("startOffset", offsetNarah.toFixed(1));
-      lastFrameTime = now;
+      while (offsetNarah <= -narahStep) {
+        offsetNarah += narahStep;
+      }
+      tpNarah.setAttribute("startOffset", offsetNarah.toFixed(2));
     }
+    lastFrameTime = now;
     requestAnimationFrame(animateNarah);
   }
   requestAnimationFrame(animateNarah);
@@ -935,21 +958,37 @@
 
   window.addEventListener("scroll", checkScrollForTypewriter, { passive: true });
 
-  /* ================= АУДИОПЛЕЕР И ВИНИЛЫ ================= */
+  /* ================= АУДИОПЛЕЕР, УМНАЯ СТРОКА И ВИНИЛЫ ================= */
   const audio = document.getElementById("audio-player");
   const seekBar = document.getElementById("seek-bar");
   const songTitleEl = document.getElementById("song-title");
+  const songWrapEl = document.getElementById("song-wrap");
   const imgPlay = document.getElementById("img-play");
   const imgPause = document.getElementById("img-pause");
 
   let currentTrack = 0;
   let isPlaying = false;
 
+  // Запускает бесшовную двойную прокрутку только если название шире рамки
+  function setSongTitle(title) {
+    songTitleEl.classList.remove("is-scrolling");
+    songTitleEl.innerHTML = `<span>${title}</span>`;
+
+    requestAnimationFrame(() => {
+      const textWidth = songTitleEl.firstElementChild.offsetWidth;
+      const boxWidth = songWrapEl.offsetWidth;
+      if (boxWidth > 0 && textWidth > boxWidth) {
+        songTitleEl.innerHTML = `<span>${title} • </span><span>${title} • </span>`;
+        songTitleEl.classList.add("is-scrolling");
+      }
+    });
+  }
+
   function loadTrack(index, autoPlay = false) {
     currentTrack = (index + SONGS.length) % SONGS.length;
     audio.src = SONGS[currentTrack].file;
     audio.volume = userVolume;
-    songTitleEl.textContent = SONGS[currentTrack].title;
+    setSongTitle(SONGS[currentTrack].title);
     seekBar.value = 0;
 
     document.querySelectorAll(".vinyl-disc").forEach((v, idx) => {
