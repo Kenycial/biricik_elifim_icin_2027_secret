@@ -228,11 +228,11 @@
     animation-play-state: running;
   }
 
-  /* Бегущая строка ELIF — идеальный бесшовный цикл -50% */
+  /* Бегущая строка ELIF — опущена на 20px и замедлена до скорости NARAH */
   .elif-marquee-box {
     position: absolute;
     left: 0;
-    top: 33.8%;
+    top: 34.3%;
     width: 100%;
     overflow: hidden;
     pointer-events: none;
@@ -249,7 +249,7 @@
     color: rgba(255, 255, 255, 0.92);
     letter-spacing: 3px;
     will-change: transform;
-    animation: seamlessLoop 18s linear infinite;
+    animation: seamlessLoop 36s linear infinite;
   }
 
   @keyframes seamlessLoop {
@@ -257,7 +257,7 @@
     100% { transform: translate3d(-50%, 0, 0); }
   }
 
-  /* Волна NARAH (высокий горб чуть приподнят до 44) */
+  /* Волна NARAH */
   .wave-svg {
     position: absolute;
     left: 0;
@@ -311,12 +311,12 @@
     line-height: 1.28;
   }
 
-  /* Название песни сдвинуто левее (left: 3.5%) + умная бесшовная прокрутка */
+  /* Название песни сдвинуто левее */
   .marquee-wrap {
     position: absolute;
-    left: 3.5%;
+    left: 2.2%;
     top: 63.3%;
-    width: 44%;
+    width: 45.5%;
     height: 2.3%;
     overflow: hidden;
     display: flex;
@@ -341,19 +341,19 @@
   }
 
   .marquee-track span {
-    padding-right: 28px;
+    padding-right: 36px;
   }
 
   .marquee-track:not(.is-scrolling) span {
     padding-right: 0;
   }
 
-  /* Линия перемотки под названием песни сдвинута левее (left: 3.5%) */
+  /* Линия перемотки сдвинута левее */
   .seek-container {
     position: absolute;
-    left: 3.5%;
+    left: 2.2%;
     top: 66.3%;
-    width: 44%;
+    width: 45.5%;
     height: 2.2%;
     display: flex;
     align-items: center;
@@ -467,25 +467,25 @@
     z-index: 500;
   }
 
-  /* Плавающее нижнее меню */
+  /* Плавающее нижнее меню — ровные симметричные поля и круглые крайние кнопки */
   #bottom-dock {
     position: fixed;
-    bottom: 18px;
+    bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 600;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 7px;
-    padding: 7px 12px;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 16px;
     background: rgba(24, 34, 62, 0.88);
     border: 1.5px solid rgba(255, 255, 255, 0.28);
-    border-radius: 30px;
+    border-radius: 999px;
     backdrop-filter: blur(12px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-    width: fit-content;
+    width: auto;
     max-width: 92vw;
   }
 
@@ -499,13 +499,14 @@
     background: rgba(255, 255, 255, 0.14);
     border: none;
     color: #ffffff;
-    height: 34px;
-    min-width: 34px;
-    padding: 0 10px;
-    border-radius: 17px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 12px;
+    border-radius: 18px;
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
     font-size: 13px;
+    white-space: nowrap;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -513,6 +514,11 @@
     transition: background 0.2s ease, transform 0.15s ease;
     flex-shrink: 0;
     line-height: 1;
+  }
+
+  #dock-snow, #dock-hide {
+    width: 36px;
+    padding: 0;
   }
 
   .dock-btn:active {
@@ -526,24 +532,24 @@
   .dock-vol-wrap {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     background: rgba(255, 255, 255, 0.1);
-    padding: 0 9px;
-    height: 34px;
-    border-radius: 17px;
-    flex-shrink: 1;
+    padding: 0 11px;
+    height: 36px;
+    border-radius: 18px;
+    flex-shrink: 0;
   }
 
   .dock-vol-icon {
     color: #ffffff;
-    font-size: 12px;
+    font-size: 13px;
     opacity: 0.85;
   }
 
   #dock-volume {
     -webkit-appearance: none;
     appearance: none;
-    width: 48px;
+    width: 54px;
     height: 3px;
     background: rgba(255, 255, 255, 0.4);
     border-radius: 3px;
@@ -554,8 +560,8 @@
   #dock-volume::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 11px;
-    height: 11px;
+    width: 12px;
+    height: 12px;
     border-radius: 50%;
     background: #ffffff;
     cursor: pointer;
@@ -563,8 +569,8 @@
 
   #restore-dock-btn {
     position: fixed;
-    bottom: 18px;
-    right: 18px;
+    bottom: 20px;
+    right: 20px;
     z-index: 600;
     width: 40px;
     height: 40px;
@@ -622,15 +628,15 @@
       <!-- z-index: 1 — Фон -->
       <img src="background_tr.png" alt="Background" class="layer-full" id="main-bg" style="z-index: 1;">
 
-      <!-- z-index: 2 — Плавная прямая бегущая строка ELIF из двух одинаковых половин -->
+      <!-- z-index: 2 — Бегущая строка ELIF -->
       <div class="elif-marquee-box">
         <div class="elif-marquee-inner" id="elif-track"></div>
       </div>
 
-      <!-- z-index: 2 — Волна NARAH (вершина поднята чуть выше до 44) -->
+      <!-- z-index: 2 — Волна NARAH (вершина поднята чуть выше до 30) -->
       <svg class="wave-svg" id="wave-narah" viewBox="0 0 1080 260">
         <defs>
-          <path id="curve-narah" d="M -1400,208 L 120,208 C 360,208 530,44 785,44 C 950,44 1040,120 1180,205 L 2600,280" fill="transparent"/>
+          <path id="curve-narah" d="M -1400,208 L 120,208 C 360,208 530,30 785,30 C 950,30 1040,120 1180,205 L 2600,280" fill="transparent"/>
         </defs>
         <text class="wave-text">
           <textPath href="#curve-narah" id="tp-narah" startOffset="0"></textPath>
@@ -662,7 +668,7 @@
       <!-- Печатающееся пожелание -->
       <div id="typewriter-box" class="lang-tr"></div>
 
-      <!-- Умная бегущая строка названия песни -->
+      <!-- Умная бегущая строка названия песни без точки -->
       <div class="marquee-wrap" id="song-wrap">
         <div class="marquee-track" id="song-title"></div>
       </div>
@@ -896,7 +902,6 @@
   const narahUnit = "NARAH • ";
   tpNarah.textContent = narahUnit.repeat(55);
 
-  // Точный замер реальной ширины звена "NARAH • " на конкретном устройстве, чтобы не было рывков
   let narahStep = 213.5;
   function measureNarahStep() {
     const fullLen = tpNarah.getComputedTextLength();
@@ -958,7 +963,7 @@
 
   window.addEventListener("scroll", checkScrollForTypewriter, { passive: true });
 
-  /* ================= АУДИОПЛЕЕР, УМНАЯ СТРОКА И ВИНИЛЫ ================= */
+  /* ================= АУДИОПЛЕЕР, УМНАЯ СТРОКА БЕЗ ТОЧКИ И ВИНИЛЫ ================= */
   const audio = document.getElementById("audio-player");
   const seekBar = document.getElementById("seek-bar");
   const songTitleEl = document.getElementById("song-title");
@@ -969,7 +974,6 @@
   let currentTrack = 0;
   let isPlaying = false;
 
-  // Запускает бесшовную двойную прокрутку только если название шире рамки
   function setSongTitle(title) {
     songTitleEl.classList.remove("is-scrolling");
     songTitleEl.innerHTML = `<span>${title}</span>`;
@@ -978,7 +982,7 @@
       const textWidth = songTitleEl.firstElementChild.offsetWidth;
       const boxWidth = songWrapEl.offsetWidth;
       if (boxWidth > 0 && textWidth > boxWidth) {
-        songTitleEl.innerHTML = `<span>${title} • </span><span>${title} • </span>`;
+        songTitleEl.innerHTML = `<span>${title}</span><span>${title}</span>`;
         songTitleEl.classList.add("is-scrolling");
       }
     });
